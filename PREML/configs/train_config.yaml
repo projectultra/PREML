@@ -1,0 +1,9 @@
+epochs: 100
+learning_rate: 0.001
+batch_size: 128
+early_stopping_patience: 10
+lambda_phy: 0.1
+lambda_kl: 1.0
+temp_start: 2.0
+temp_end: 0.1
+output_dir: "weights"
