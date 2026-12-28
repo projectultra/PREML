@@ -1,191 +1,236 @@
 import React from 'react';
-import { Database, Layers, Filter, Globe, Download, Box, FileSpreadsheet, Zap, CheckCircle2 } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 
-const Dataset: React.FC = () => {
-    const kpis = [
-        { label: 'Total_Objects', value: '5,830,934', sub: 'Aggregated Catalog' },
-        { label: 'Multimodal_Sample', value: '395,585', sub: 'HSC Images + Photometry' },
-        { label: 'SDSS_Coverage', value: '4.6M+', sub: 'Galaxies, Quasars, Stars' },
-        { label: 'HSC_PDR3_Rows', value: '816,743', sub: 'Deep Photometry' },
+const composition = [
+    { label: 'SDSS galaxies', count: 2790253, color: 'bg-neutral-900' },
+    { label: 'SDSS stars', count: 962162, color: 'bg-neutral-600' },
+    { label: 'SDSS quasars', count: 866338, color: 'bg-neutral-400' },
+    { label: 'HSC PDR3 galaxies', count: 816743, color: 'bg-neutral-200' },
+];
+
+const totalPhotometric = composition.reduce((sum, item) => sum + item.count, 0);
+
+const SpectralCoverageChart: React.FC = () => {
+    const minNm = 320;
+    const maxNm = 1080;
+    const toX = (nm: number) => ((nm - minNm) / (maxNm - minNm)) * 100;
+
+    const sdss = [
+        { band: 'u', from: 325, to: 390 },
+        { band: 'g', from: 405, to: 545 },
+        { band: 'r', from: 560, to: 690 },
+        { band: 'i', from: 695, to: 830 },
+        { band: 'z', from: 825, to: 990 },
     ];
 
-    const fileStructure = [
-        {
-            name: 'Photometric Data.zip',
-            icon: Box,
-            children: [
-                { name: 'HSC_PDR3/galaxy_photometry.csv', count: '816,743 Rows', type: 'Galaxy' },
-                { name: 'SDSS_DR18/galaxy_photometry.csv', count: '2,790,253 Rows', type: 'Galaxy' },
-                { name: 'SDSS_DR18/quasar_photometry.csv', count: '866,338 Rows', type: 'Quasar' },
-                { name: 'SDSS_DR18/star_photometry.csv', count: '962,162 Rows', type: 'Star' },
-            ]
-        },
-        {
-            name: 'HSC Photometry.zip',
-            icon: FileSpreadsheet,
-            children: [
-                { name: 'HSC Photometry.csv', count: '395,585 Rows', type: 'Multimodal_Base' },
-            ]
-        },
-        {
-            name: 'HSC Images.zip',
-            icon: Layers,
-            children: [
-                { name: '395,585 .npy files', count: 'Object_ID named', type: 'Image_Data' },
-            ]
-        }
+    const hsc = [
+        { band: 'g', from: 410, to: 545 },
+        { band: 'r', from: 555, to: 695 },
+        { band: 'i', from: 700, to: 845 },
+        { band: 'z', from: 845, to: 940 },
+        { band: 'y', from: 940, to: 1050 },
     ];
+
+    const ticks = [400, 550, 700, 850, 1000];
 
     return (
-        <div className="space-y-8 animate-in fade-in duration-700">
-            {/* Hero Section */}
-            <section className="tech-panel p-8 bg-gradient-to-br from-slate-900 to-slate-950">
-                <div className="flex items-center gap-4 mb-6">
-                    <div className="p-3 bg-blue-600/10 border border-blue-500/30">
-                        <Database className="w-8 h-8 text-blue-400" />
-                    </div>
-                    <div>
-                        <h1 className="mono text-3xl font-bold text-slate-100 tracking-tighter uppercase">PREML_Data_Inventory</h1>
-                        <p className="mono text-xs text-blue-400 font-bold">ZENODO_DOI: 10.5281/zenodo.15426393 // MULTIMODAL_RESEARCH_SET</p>
-                    </div>
-                </div>
-                <div className="flex flex-col md:flex-row gap-8 items-start">
-                    <p className="mono text-base text-slate-400 max-w-3xl leading-relaxed flex-1">
-                        The PREML project utilizes a massive multi-survey dataset combining <span className="font-bold text-slate-200">HSC-SSP PDR3</span> and <span className="font-bold text-slate-200">SDSS DR18</span>.
-                        While the photometric catalog spans over 5.8 million objects, the core <span className="font-bold text-slate-200">Multimodal Research Set</span>
-                        integrates high-resolution image cutouts with photometric data for 395,585 galaxies,
-                        enabling physics-guided deep learning.
-                    </p>
-                    <div className="flex flex-col gap-2 w-full md:w-auto">
-                        <a
-                            href="https://zenodo.org/record/15426393"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="btn-tech btn-tech-primary justify-center"
-                        >
-                            <Download className="w-3 h-3" />
-                            Access_on_Zenodo
-                        </a>
-                    </div>
-                </div>
-            </section>
-
-            {/* KPI Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                {kpis.map((kpi, idx) => (
-                    <div key={idx} className="tech-panel p-4 bg-slate-900/40 border-slate-800/50">
-                        <span className="tech-label text-[9px]">{kpi.label}</span>
-                        <div className="mono text-2xl font-bold text-blue-400 mt-1">{kpi.value}</div>
-                        <p className="mono text-[8px] text-slate-600 uppercase font-bold mt-1">{kpi.sub}</p>
-                    </div>
-                ))}
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                {/* File Structure Explorer */}
-                <div className="lg:col-span-12 space-y-6">
-                    <section className="tech-panel">
-                        <div className="tech-header">
-                            <div className="flex items-center gap-2">
-                                <Globe className="w-4 h-4 text-blue-400" />
-                                <span className="tech-label">Repository_Structure_&_Inventory</span>
-                            </div>
-                        </div>
-                        <div className="p-6 overflow-x-auto">
-                            <table className="w-full mono text-xs">
-                                <thead>
-                                    <tr className="border-b border-slate-800 text-slate-500 text-left uppercase font-bold">
-                                        <th className="pb-3 px-4">Archive_Name / File_Path</th>
-                                        <th className="pb-3 px-4">Description</th>
-                                        <th className="pb-3 px-4 text-right">Object_Count</th>
-                                    </tr>
-                                </thead>
-                                <tbody className="text-slate-300">
-                                    {[
-                                        { name: 'HSC_PDR3/galaxy_photometry.csv', desc: 'HSC Deep Photometry (galaxies)', count: '816,743 Rows' },
-                                        { name: 'SDSS_DR18/galaxy_photometry.csv', desc: 'SDSS Galaxy Catalog', count: '2,790,253 Rows' },
-                                        { name: 'SDSS_DR18/quasar_photometry.csv', desc: 'SDSS Quasar Catalog', count: '866,338 Rows' },
-                                        { name: 'SDSS_DR18/star_photometry.csv', desc: 'SDSS Star Catalog', count: '962,162 Rows' },
-                                        { name: 'HSC Photometry.csv', desc: 'Multimodal Base (Photometry)', count: '395,585 Rows' },
-                                        { name: 'HSC Images.zip', desc: 'Multimodal Base (5-band .npy)', count: '395,585 Files' },
-                                    ].map((row, idx) => (
-                                        <tr key={idx} className="border-b border-slate-900/50 hover:bg-slate-900/30 transition-colors">
-                                            <td className="py-3 px-4 text-blue-400 font-bold">{row.name}</td>
-                                            <td className="py-3 px-4">{row.desc}</td>
-                                            <td className="py-3 px-4 text-slate-500 uppercase font-bold text-right">{row.count}</td>
-                                        </tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                        </div>
-                    </section>
-                </div>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {/* Data Quality & KPIs */}
-                <section className="tech-panel">
-                    <div className="tech-header">
-                        <div className="flex items-center gap-2">
-                            <Zap className="w-4 h-4 text-blue-400" />
-                            <span className="tech-label">Data_Quality_KPIs</span>
-                        </div>
-                    </div>
-                    <div className="p-6 space-y-6">
-                        {[
-                            { label: 'Photometric_Accuracy', value: '99.8%', desc: 'After quality cuts (flags == 0)', icon: CheckCircle2 },
-                            { label: 'Spectroscopic_Reliability', value: 'z_conf > 0.9', desc: 'SDSS/HSC high-confidence set', icon: CheckCircle2 },
-                            { label: 'Image_Consistency', value: '64x64px', desc: 'Normalized .npy spectral frames', icon: CheckCircle2 },
-                            { label: 'Class_Balance', value: 'Optimized', sub: 'Galaxy / Quasar / Star ratio', icon: CheckCircle2 },
-                        ].map((item, idx) => (
-                            <div key={idx} className="flex items-start gap-4 p-3 bg-slate-900/50 border border-slate-800">
-                                <item.icon className="w-4 h-4 text-blue-500 mt-1" />
-                                <div className="flex-1">
-                                    <div className="flex justify-between items-center mb-1">
-                                        <span className="mono text-xs font-bold text-slate-200 uppercase">{item.label}</span>
-                                        <span className="mono text-xs text-blue-400 font-bold">{item.value}</span>
-                                    </div>
-                                    <p className="mono text-[10px] text-slate-500">{item.desc || item.sub}</p>
-                                </div>
+        <figure className="space-y-4">
+            <div className="space-y-4 pt-1">
+                <div className="space-y-1.5">
+                    <div className="text-xs text-neutral-500">HSC-SSP (multimodal subset)</div>
+                    <div className="relative h-8 bg-neutral-100">
+                        {hsc.map((b) => (
+                            <div
+                                key={b.band}
+                                style={{ left: `${toX(b.from)}%`, width: `${toX(b.to) - toX(b.from)}%` }}
+                                className="absolute top-0 bottom-0 bg-neutral-900 border-r border-white flex items-center justify-center text-[11px] font-mono text-white"
+                            >
+                                {b.band}
                             </div>
                         ))}
                     </div>
+                </div>
+
+                <div className="space-y-1.5">
+                    <div className="text-xs text-neutral-500">SDSS DR18 (photometric catalog)</div>
+                    <div className="relative h-8 bg-neutral-100">
+                        {sdss.map((b) => (
+                            <div
+                                key={b.band}
+                                style={{ left: `${toX(b.from)}%`, width: `${toX(b.to) - toX(b.from)}%` }}
+                                className="absolute top-0 bottom-0 bg-neutral-500 border-r border-white flex items-center justify-center text-[11px] font-mono text-white"
+                            >
+                                {b.band}
+                            </div>
+                        ))}
+                    </div>
+                </div>
+
+                <div className="relative h-5 border-t border-neutral-300">
+                    {ticks.map((t) => (
+                        <div
+                            key={t}
+                            style={{ left: `${toX(t)}%` }}
+                            className="absolute -translate-x-1/2 top-1 text-[10px] font-mono text-neutral-400 tabular-nums"
+                        >
+                            {t} nm
+                        </div>
+                    ))}
+                </div>
+            </div>
+            <figcaption className="text-xs text-neutral-500 leading-relaxed">
+                Approximate optical to near-infrared filter spans. The multimodal subset uses HSC <span className="font-mono">grizy</span>; the combined catalog spans <span className="font-mono">ugriz + grizy</span>.
+            </figcaption>
+        </figure>
+    );
+};
+
+const Dataset: React.FC = () => {
+    const metrics = [
+        { label: 'Total catalog objects', value: '5,830,934', sub: 'Aggregated photometric rows' },
+        { label: 'Multimodal sample', value: '395,585', sub: 'HSC images + photometry' },
+        { label: 'SDSS DR18 coverage', value: '4.6M+', sub: 'Galaxies, quasars, and stars' },
+        { label: 'HSC PDR3 rows', value: '816,743', sub: 'Deep galaxy photometry' },
+    ];
+
+    const files = [
+        { path: 'HSC_PDR3/galaxy_photometry.csv', description: 'HSC deep photometry (galaxies)', count: '816,743 rows' },
+        { path: 'SDSS_DR18/galaxy_photometry.csv', description: 'SDSS galaxy catalog', count: '2,790,253 rows' },
+        { path: 'SDSS_DR18/quasar_photometry.csv', description: 'SDSS quasar catalog', count: '866,338 rows' },
+        { path: 'SDSS_DR18/star_photometry.csv', description: 'SDSS star catalog', count: '962,162 rows' },
+        { path: 'HSC Photometry.csv', description: 'Multimodal base (photometry)', count: '395,585 rows' },
+        { path: 'HSC Images.zip', description: 'Multimodal base (5-band .npy cutouts)', count: '395,585 files' },
+    ];
+
+    const qualityChecks = [
+        { label: 'Photometric accuracy', value: '99.8%', detail: 'After quality cuts (flags == 0)' },
+        { label: 'Spectroscopic reliability', value: 'z_conf > 0.9', detail: 'High-confidence SDSS and HSC subset' },
+        { label: 'Image consistency', value: '64 × 64 px', detail: 'Normalized .npy cutout frames' },
+    ];
+
+    return (
+        <div className="space-y-14">
+            <header className="border-b border-neutral-900 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div className="max-w-3xl space-y-3">
+                    <h1 className="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-neutral-900 leading-tight">
+                        Dataset Inventory
+                    </h1>
+                    <p className="text-base text-neutral-600 leading-relaxed">
+                        The <span className="font-medium text-neutral-900">PREML</span> dataset combines HSC-SSP PDR3 and SDSS DR18 into a multi-survey catalog of over 5.8 million objects, with a core multimodal subset pairing five-band cutouts and photometry for 395,585 galaxies.
+                    </p>
+                    <p className="text-xs font-mono text-neutral-500">DOI: 10.5281/zenodo.15426393</p>
+                </div>
+                <a
+                    href="https://zenodo.org/record/15426393"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-solid shrink-0 self-start md:self-auto"
+                >
+                    Access on Zenodo
+                    <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+            </header>
+
+            <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                {metrics.map((item) => (
+                    <div key={item.label} className="border-t border-neutral-200 pt-4">
+                        <dt className="text-xs text-neutral-500">{item.label}</dt>
+                        <dd className="font-serif text-3xl tracking-tight text-neutral-900 tabular-nums mt-1">
+                            {item.value}
+                        </dd>
+                        <p className="text-xs text-neutral-500 mt-1">{item.sub}</p>
+                    </div>
+                ))}
+            </dl>
+
+            {/* Proportional Composition Bar */}
+            <section className="space-y-4">
+                <div className="flex items-baseline justify-between border-b border-neutral-200 pb-2.5">
+                    <h2 className="text-xs font-medium text-neutral-500">Photometric catalog composition</h2>
+                    <span className="text-xs font-mono text-neutral-500 tabular-nums">
+                        {totalPhotometric.toLocaleString()} rows
+                    </span>
+                </div>
+                <div className="flex h-7 w-full overflow-hidden border border-neutral-200">
+                    {composition.map((item) => (
+                        <div
+                            key={item.label}
+                            style={{ width: `${(item.count / totalPhotometric) * 100}%` }}
+                            className={`${item.color} h-full border-r border-white last:border-r-0`}
+                            title={`${item.label}: ${item.count.toLocaleString()}`}
+                        />
+                    ))}
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
+                    {composition.map((item) => (
+                        <div key={item.label} className="flex items-center gap-2">
+                            <span className={`w-2.5 h-2.5 shrink-0 ${item.color} border border-neutral-300`} />
+                            <div className="min-w-0">
+                                <span className="block text-neutral-900 truncate">{item.label}</span>
+                                <span className="font-mono text-neutral-500 tabular-nums">
+                                    {((item.count / totalPhotometric) * 100).toFixed(1)}% · {item.count.toLocaleString()}
+                                </span>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </section>
+
+            <section className="space-y-3">
+                <h2 className="text-xs font-medium text-neutral-500 border-b border-neutral-200 pb-2.5">
+                    Repository contents
+                </h2>
+                <div className="overflow-x-auto">
+                    <table className="w-full text-left border-collapse">
+                        <thead>
+                            <tr className="border-b border-neutral-900 text-xs font-medium text-neutral-500">
+                                <th className="py-3 pr-6">File path</th>
+                                <th className="py-3 pr-6">Description</th>
+                                <th className="py-3 text-right">Records</th>
+                            </tr>
+                        </thead>
+                        <tbody className="divide-y divide-neutral-200 text-sm">
+                            {files.map((row) => (
+                                <tr key={row.path}>
+                                    <td className="py-3.5 pr-6 font-mono text-xs text-neutral-900 whitespace-nowrap">
+                                        {row.path}
+                                    </td>
+                                    <td className="py-3.5 pr-6 text-neutral-600">{row.description}</td>
+                                    <td className="py-3.5 text-right font-mono text-xs text-neutral-500 tabular-nums whitespace-nowrap">
+                                        {row.count}
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-4">
+                <section className="lg:col-span-6 space-y-2">
+                    <h2 className="text-xs font-medium text-neutral-500 border-b border-neutral-200 pb-2.5">
+                        Quality benchmarks
+                    </h2>
+                    <dl className="divide-y divide-neutral-200">
+                        {qualityChecks.map((item) => (
+                            <div key={item.label} className="py-4 flex items-baseline justify-between gap-6">
+                                <div>
+                                    <dt className="text-sm font-medium text-neutral-900">{item.label}</dt>
+                                    <p className="text-xs text-neutral-500 mt-0.5">{item.detail}</p>
+                                </div>
+                                <dd className="font-mono text-xs font-medium text-neutral-900 tabular-nums shrink-0">
+                                    {item.value}
+                                </dd>
+                            </div>
+                        ))}
+                    </dl>
                 </section>
 
-                {/* Spectral Coverage */}
-                <section className="tech-panel">
-                    <div className="tech-header">
-                        <div className="flex items-center gap-2">
-                            <Filter className="w-4 h-4 text-blue-400" />
-                            <span className="tech-label">Spectral_Bands_&_Coverage</span>
-                        </div>
-                    </div>
-                    <div className="p-6 space-y-4">
-                        <div className="grid grid-cols-2 gap-4">
-                            <div className="space-y-2">
-                                <span className="tech-label text-[9px]">HSC_Bands</span>
-                                <div className="flex flex-wrap gap-2">
-                                    {['G', 'R', 'I', 'Z', 'Y'].map(b => (
-                                        <span key={b} className="mono text-xs px-2 py-1 bg-blue-900/20 border border-blue-500/30 text-blue-400 font-bold">{b}</span>
-                                    ))}
-                                </div>
-                            </div>
-                            <div className="space-y-2">
-                                <span className="tech-label text-[9px]">SDSS_Bands</span>
-                                <div className="flex flex-wrap gap-2">
-                                    {['U', 'G', 'R', 'I', 'Z'].map(b => (
-                                        <span key={b} className="mono text-xs px-2 py-1 bg-slate-800 border border-slate-700 text-slate-500 font-bold">{b}</span>
-                                    ))}
-                                </div>
-                            </div>
-                        </div>
-                        <div className="pt-4 border-t border-slate-800">
-                            <p className="mono text-xs text-slate-500 leading-relaxed">
-                                The multimodal subset exclusively utilizes HSC data (grizy), while the photometric
-                                catalog leverages the full spectral range from both surveys (ugriz + grizy).
-                            </p>
-                        </div>
-                    </div>
+                <section className="lg:col-span-6 lg:border-l lg:border-neutral-200 lg:pl-10 space-y-4">
+                    <h2 className="text-xs font-medium text-neutral-500 border-b border-neutral-200 pb-2.5">
+                        Spectral band coverage
+                    </h2>
+                    <SpectralCoverageChart />
                 </section>
             </div>
         </div>

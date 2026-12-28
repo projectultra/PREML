@@ -1,78 +1,145 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Telescope, BookOpen, Database, Info, FileText, LayoutDashboard } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 
 interface LayoutProps {
     children: React.ReactNode;
 }
 
+const navItems = [
+    { path: '/', label: 'Explorer' },
+    { path: '/methodology', label: 'Methodology' },
+    { path: '/dataset', label: 'Dataset' },
+    { path: '/publications', label: 'Publications' },
+    { path: '/about', label: 'About' },
+];
+
 const Layout: React.FC<LayoutProps> = ({ children }) => {
     const location = useLocation();
-
-    const navItems = [
-        { path: '/', label: 'Dashboard', icon: LayoutDashboard },
-        { path: '/methodology', label: 'Methodology', icon: BookOpen },
-        { path: '/dataset', label: 'Dataset', icon: Database },
-        { path: '/publications', label: 'Publications', icon: FileText },
-        { path: '/about', label: 'About', icon: Info },
-    ];
+    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
     return (
-        <div className="min-h-screen flex flex-col relative overflow-hidden selection:bg-blue-500/30">
-            <div className="grid-overlay" />
+        <div className="min-h-screen flex flex-col bg-white text-neutral-900">
+            {/* Minimal Editorial Header */}
+            <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-neutral-200">
+                <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+                    <div className="flex h-16 items-center justify-between gap-6">
+                        <div className="flex items-center gap-10">
+                            <Link
+                                to="/"
+                                className="font-serif text-xl tracking-tight text-neutral-900 hover:opacity-70 transition-opacity shrink-0"
+                            >
+                                PREML
+                            </Link>
 
-            {/* Header */}
-            <header className="relative z-50 border-b border-slate-800 bg-slate-950/80 backdrop-blur-md px-6 py-3 sticky top-0">
-                <div className="max-w-[1600px] mx-auto flex items-center justify-between">
-                    <div className="flex items-center gap-4">
-                        <Link to="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
-                            <Telescope className="w-5 h-5 text-blue-400" />
-                            <span className="mono text-sm font-bold tracking-tighter text-slate-200">PREML // RESEARCH_PLATFORM</span>
-                        </Link>
-                        <div className="h-4 w-px bg-slate-800" />
-                        <nav className="flex items-center gap-1">
-                            {navItems.map((item) => {
-                                const Icon = item.icon;
-                                const isActive = location.pathname === item.path;
-                                return (
-                                    <Link
-                                        key={item.path}
-                                        to={item.path}
-                                        className={`flex items-center gap-2 px-3 py-1.5 rounded-sm transition-all ${isActive
-                                            ? 'bg-blue-600/10 text-blue-400 border border-blue-500/30'
-                                            : 'text-slate-500 hover:text-slate-300 hover:bg-slate-900'
+                            <nav className="hidden md:flex items-center gap-7" aria-label="Main navigation">
+                                {navItems.map((item) => {
+                                    const isActive = location.pathname === item.path;
+                                    return (
+                                        <Link
+                                            key={item.path}
+                                            to={item.path}
+                                            className={`text-sm transition-colors py-5 border-b ${
+                                                isActive
+                                                    ? 'text-neutral-900 font-medium border-neutral-900'
+                                                    : 'text-neutral-500 hover:text-neutral-900 border-transparent'
                                             }`}
-                                    >
-                                        <Icon className="w-3.5 h-3.5" />
-                                        <span className="mono text-xs font-bold uppercase tracking-wider">{item.label}</span>
-                                    </Link>
-                                );
-                            })}
-                        </nav>
-                    </div>
-                    <div className="flex items-center gap-6">
-                        <div className="flex items-center gap-2">
-                            <div className="w-1.5 h-1.5 rounded-full bg-emerald-500/80" />
-                            <span className="mono text-xs text-slate-500 font-medium uppercase tracking-wider">Online</span>
+                                        >
+                                            {item.label}
+                                        </Link>
+                                    );
+                                })}
+                            </nav>
+                        </div>
+
+                        <div className="flex items-center gap-4">
+                            <a
+                                href="https://link.springer.com/article/10.1007/s12036-026-10144-5"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="hidden sm:inline-block text-xs font-mono text-neutral-500 hover:text-neutral-900 transition-colors"
+                            >
+                                J. Astrophys. Astr. 47, 28 (2026)
+                            </a>
+                            <button
+                                type="button"
+                                onClick={() => setMobileMenuOpen((prev) => !prev)}
+                                className="md:hidden p-1.5 text-neutral-700 hover:text-neutral-900"
+                                aria-label="Toggle navigation menu"
+                                aria-expanded={mobileMenuOpen}
+                            >
+                                {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+                            </button>
                         </div>
                     </div>
                 </div>
+
+                {mobileMenuOpen && (
+                    <nav className="md:hidden border-t border-neutral-200 bg-white px-5 py-4 space-y-1" aria-label="Mobile navigation">
+                        {navItems.map((item) => {
+                            const isActive = location.pathname === item.path;
+                            return (
+                                <Link
+                                    key={item.path}
+                                    to={item.path}
+                                    onClick={() => setMobileMenuOpen(false)}
+                                    className={`block py-2 text-sm ${
+                                        isActive ? 'text-neutral-900 font-medium' : 'text-neutral-500'
+                                    }`}
+                                >
+                                    {item.label}
+                                </Link>
+                            );
+                        })}
+                        <a
+                            href="https://link.springer.com/article/10.1007/s12036-026-10144-5"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="block pt-3 mt-2 border-t border-neutral-100 text-xs font-mono text-neutral-600"
+                        >
+                            J. Astrophys. Astr. 47, 28 (2026)
+                        </a>
+                    </nav>
+                )}
             </header>
 
             {/* Main Content */}
-            <main className="flex-1 relative z-10 max-w-[1600px] mx-auto p-6 w-full">
+            <main className="flex-1 max-w-7xl mx-auto w-full px-5 sm:px-8 lg:px-10 py-10 lg:py-14">
                 {children}
             </main>
 
             {/* Footer */}
-            <footer className="relative z-10 border-t border-slate-800 bg-slate-950/50 px-6 py-4 mt-auto">
-                <div className="max-w-[1600px] mx-auto flex justify-between items-center">
-                    <div className="flex items-center gap-4">
-                        <span className="mono text-xs text-slate-600">© 2024 PREML Project</span>
-                        <span className="mono text-xs text-slate-600">//</span>
-                        <span className="mono text-xs text-slate-600">Final Year Research</span>
-                    </div>
-                    <div className="flex gap-6">
+            <footer className="border-t border-neutral-200 bg-white mt-auto">
+                <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs text-neutral-500">
+                    <p>
+                        <span className="font-serif text-sm text-neutral-900 mr-2">PREML</span>
+                        Photometric Redshift Estimation with Machine Learning
+                    </p>
+                    <div className="flex items-center gap-6">
+                        <a
+                            href="https://github.com/projectultra/PREML"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="hover:text-neutral-900 transition-colors"
+                        >
+                            GitHub
+                        </a>
+                        <a
+                            href="https://zenodo.org/record/15426393"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="hover:text-neutral-900 transition-colors"
+                        >
+                            Zenodo
+                        </a>
+                        <a
+                            href="https://link.springer.com/article/10.1007/s12036-026-10144-5"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="hover:text-neutral-900 transition-colors"
+                        >
+                            Journal
+                        </a>
                     </div>
                 </div>
             </footer>

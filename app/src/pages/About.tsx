@@ -1,158 +1,142 @@
 import React from 'react';
-import { Info, Users, Mail, Github, MapPin, GraduationCap, Cpu, Globe } from 'lucide-react';
+import { Link } from 'react-router-dom';
+
+const researchers = [
+    { name: 'Jonas Chris Ferrao', role: 'Lead researcher' },
+    { name: 'Dickson Dias', role: 'Researcher' },
+    { name: 'Pranav Naik', role: 'Researcher' },
+    { name: "Glory D’cruz", role: 'Researcher' },
+    { name: 'Anish Naik', role: 'Researcher' },
+];
+
+const guides = [
+    { name: 'Siya Khandeparkar', role: 'Project guide' },
+    { name: 'Manisha Gokuldas Fal Dessai', role: 'Project guide' },
+];
 
 const About: React.FC = () => {
     return (
-        <div className="space-y-8 animate-in fade-in duration-700">
-            {/* Hero Section */}
-            <section className="tech-panel p-8 bg-gradient-to-br from-slate-900 to-slate-950">
-                <div className="flex items-center gap-4 mb-6">
-                    <div className="p-3 bg-blue-600/10 border border-blue-500/30">
-                        <Info className="w-8 h-8 text-blue-400" />
-                    </div>
-                    <div>
-                        <h1 className="text-3xl font-bold text-slate-100 tracking-tight">About the PREML Project</h1>
-                        <p className="mono text-xs text-slate-500 font-medium">Final Year Research Initiative // Status: Active</p>
-                    </div>
-                </div>
-                <p className="mono text-base text-slate-400 max-w-3xl leading-relaxed">
-                    The PREML (Photometric Redshift Estimation with Machine Learning) project is a final year research
-                    project focused on pioneering <span className="font-bold text-slate-200">Physics-Guided Deep Learning</span> for observational cosmology.
-                    By bridging the gap between traditional template-fitting methods and modern neural architectures,
-                    we provide robust, interpretable, and scalable tools for next-generation astronomical surveys.
+        <div className="space-y-14">
+            <header className="border-b border-neutral-900 pb-6 max-w-3xl space-y-3">
+                <h1 className="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-neutral-900 leading-tight">
+                    About PREML
+                </h1>
+                <p className="text-base text-neutral-600 leading-relaxed">
+                    PREML (Photometric Redshift Estimation with Machine Learning) is an open astrophysics and machine learning research project uniting physical SED template-fitting priors with multimodal neural networks for large-scale sky surveys.
                 </p>
-            </section>
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                {/* Core Mission */}
-                <div className="lg:col-span-7 space-y-6">
-                    <section className="tech-panel">
-                        <div className="tech-header">
-                            <div className="flex items-center gap-2">
-                                <Globe className="w-4 h-4 text-blue-400" />
-                                <span className="tech-label">Research_Objectives</span>
-                            </div>
-                        </div>
-                        <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
-                            {[
-                                { title: 'Hybrid_Inference', desc: 'Integrating SED template fitting with deep neural networks to leverage physical priors.' },
-                                { title: 'Multimodal_Fusion', desc: 'Combining photometric magnitudes and image cutouts via cross-attention mechanisms.' },
-                                { title: 'Uncertainty_Quantification', desc: 'Implementing Bayesian layers to provide reliable aleatoric uncertainty estimates.' },
-                                { title: 'Open_Science', desc: 'Releasing high-quality datasets (PREML Dataset) and open-source models for the community.' },
-                            ].map((item, idx) => (
-                                <div key={idx} className="space-y-2 p-4 bg-slate-900/50 border border-slate-800">
-                                    <div className="flex items-center gap-2">
-                                        <div className="w-1 h-3 bg-blue-500" />
-                                        <span className="mono text-xs font-bold text-slate-200 uppercase">{item.title}</span>
-                                    </div>
-                                    <p className="mono text-xs text-slate-500 leading-relaxed">{item.desc}</p>
-                                </div>
-                            ))}
-                        </div>
-                    </section>
-
-                    <section className="tech-panel">
-                        <div className="tech-header">
-                            <div className="flex items-center gap-2">
-                                <Cpu className="w-4 h-4 text-blue-400" />
-                                <span className="tech-label">Core_Technology</span>
-                            </div>
-                        </div>
-                        <div className="p-6">
-                            <p className="mono text-xs text-slate-400 leading-relaxed mb-4">
-                                Our primary contribution is the <span className="font-bold text-slate-200">Physics-Guided Neural Network (PGNN)</span>, which embeds Spectral
-                                Energy Distribution (SED) templates directly into the training loop. This ensures that the
-                                model's predictions remain consistent with established astrophysical laws while benefiting
-                                from the pattern recognition capabilities of deep learning.
-                            </p>
-                            <div className="flex gap-4">
-                                <div className="flex-1 p-3 bg-slate-950 border border-slate-800 text-center">
-                                    <span className="mono text-[9px] text-blue-400 font-bold uppercase">Template_Fitting</span>
-                                </div>
-                                <div className="flex items-center mono text-slate-600">+</div>
-                                <div className="flex-1 p-3 bg-slate-950 border border-slate-800 text-center">
-                                    <span className="mono text-[9px] text-blue-400 font-bold uppercase">Deep_Learning</span>
-                                </div>
-                                <div className="flex items-center mono text-slate-600">=</div>
-                                <div className="flex-1 p-3 bg-blue-900/20 border border-blue-500/30 text-center">
-                                    <span className="mono text-[9px] text-blue-400 font-bold uppercase">PREML_PGNN</span>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
+                <div className="flex flex-wrap gap-5 pt-1 text-sm">
+                    <Link
+                        to="/publications"
+                        className="text-neutral-900 underline underline-offset-4 decoration-neutral-400 hover:decoration-neutral-900"
+                    >
+                        Read the publications
+                    </Link>
+                    <a
+                        href="https://github.com/projectultra/PREML"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-neutral-600 hover:text-neutral-900 underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-900"
+                    >
+                        Source code on GitHub
+                    </a>
                 </div>
+            </header>
 
-                {/* Affiliations & Contact */}
-                <div className="lg:col-span-5 space-y-6">
-                    <section className="tech-panel">
-                        <div className="tech-header">
-                            <span className="tech-label">Academic_Affiliations</span>
-                        </div>
-                        <div className="p-6 space-y-6">
-                            <div className="space-y-4">
-                                <div className="flex items-start gap-4">
-                                    <GraduationCap className="w-5 h-5 text-blue-400 mt-1" />
-                                    <div>
-                                        <h4 className="mono text-xs font-bold text-slate-200 uppercase">Don Bosco College of Engineering</h4>
-                                        <p className="mono text-[10px] text-slate-500 uppercase">Department of Computer Engineering</p>
-                                        <p className="mono text-[10px] text-slate-500 uppercase mt-1">Fatorda, Goa, India</p>
-                                    </div>
-                                </div>
-                            </div>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                {/* Why PREML */}
+                <section className="lg:col-span-8 space-y-5">
+                    <h2 className="text-xs font-medium text-neutral-500 border-b border-neutral-200 pb-2.5">
+                        Why PREML
+                    </h2>
+                    <div className="space-y-4 text-base text-neutral-700 leading-relaxed max-w-2xl">
+                        <p>
+                            Large cosmological surveys observe far more galaxies than spectroscopy can feasibly follow up, making photometric redshift estimation essential. Classical template fitting respects known astrophysics through Spectral Energy Distribution (SED) models, but is slow to scale and sensitive to template mismatch. Purely data-driven neural networks are fast and accurate on well-sampled data, but can drift away from physically plausible spectra.
+                        </p>
+                        <p>
+                            PREML brings both together in a physics-guided neural network that learns directly from galaxy cutouts and multi-band photometry while staying constrained by SED template priors. The goal is to keep inference fast enough for modern surveys while remaining interpretable, open, and reproducible.
+                        </p>
+                    </div>
+                </section>
 
-                            <div className="pt-6 border-t border-slate-800 space-y-4">
-                                <a href="mailto:jonasferrao21@gmail.com" className="flex items-center gap-4 p-3 bg-slate-900/50 border border-slate-800 hover:border-blue-500/30 transition-colors group">
-                                    <Mail className="w-4 h-4 text-blue-400 group-hover:text-blue-300" />
-                                    <div className="mono text-xs text-slate-300 group-hover:text-blue-400">jonasferrao21@gmail.com</div>
-                                </a>
-                                <a href="https://github.com/projectultra/PREML" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 p-3 bg-slate-900/50 border border-slate-800 hover:border-blue-500/30 transition-colors group">
-                                    <Github className="w-4 h-4 text-blue-400 group-hover:text-blue-300" />
-                                    <div className="mono text-xs text-slate-300 group-hover:text-blue-400">github.com/projectultra/PREML</div>
-                                </a>
-                                <div className="flex items-center gap-4 p-3 bg-slate-900/50 border border-slate-800">
-                                    <MapPin className="w-4 h-4 text-blue-400" />
-                                    <div className="mono text-xs text-slate-300">Goa, India</div>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-                </div>
+                {/* Affiliation & Links */}
+                <aside className="lg:col-span-4 lg:border-l lg:border-neutral-200 lg:pl-10 space-y-6">
+                    <h2 className="text-xs font-medium text-neutral-500 border-b border-neutral-200 pb-2.5">
+                        Affiliation & contact
+                    </h2>
+                    <div className="space-y-1">
+                        <h3 className="text-sm font-medium text-neutral-900">Don Bosco College of Engineering</h3>
+                        <p className="text-sm text-neutral-600">Department of Computer Engineering</p>
+                        <p className="text-xs text-neutral-500">Fatorda, Goa, India</p>
+                    </div>
+                    <div className="space-y-2.5 pt-4 border-t border-neutral-200 text-sm">
+                        <a
+                            href="mailto:jonasferrao21@gmail.com"
+                            className="block text-neutral-700 hover:text-neutral-900 hover:underline underline-offset-4"
+                        >
+                            jonasferrao21@gmail.com
+                        </a>
+                        <a
+                            href="https://github.com/projectultra/PREML"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="block text-neutral-700 hover:text-neutral-900 hover:underline underline-offset-4"
+                        >
+                            GitHub repository
+                        </a>
+                        <a
+                            href="https://zenodo.org/record/15426393"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="block text-neutral-700 hover:text-neutral-900 hover:underline underline-offset-4"
+                        >
+                            Zenodo dataset
+                        </a>
+                        <a
+                            href="https://link.springer.com/article/10.1007/s12036-026-10144-5"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="block text-neutral-700 hover:text-neutral-900 hover:underline underline-offset-4"
+                        >
+                            Journal article (Springer)
+                        </a>
+                    </div>
+                </aside>
             </div>
 
-            {/* Team Section */}
-            <section className="tech-panel">
-                <div className="tech-header">
-                    <div className="flex items-center gap-2">
-                        <Users className="w-4 h-4 text-blue-400" />
-                        <span className="tech-label">Research_Team</span>
-                    </div>
-                </div>
-                <div className="p-6">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                        {[
-                            { name: 'Jonas Chris Ferrao', role: 'Lead Researcher', focus: 'Deep Learning' },
-                            { name: 'Dickson Dias', role: 'Researcher', focus: 'Data Science' },
-                            { name: 'Pranav Naik', role: 'Researcher', focus: 'Astrophysics' },
-                            { name: 'Glory D\'Cruz', role: 'Researcher' },
-                            { name: 'Anish Naik', role: 'Researcher' },
-                            { name: 'Siya Khandeparkar', role: 'Project Guide' },
-                            { name: 'Manisha G. Fal Dessai', role: 'Project Guide' },
-                        ].map((member, idx) => (
-                            <div key={idx} className="p-4 bg-slate-900/50 border border-slate-800 group hover:border-blue-500/30 transition-all">
-                                <div className="w-10 h-10 bg-slate-800 border border-slate-700 mb-3 flex items-center justify-center mono text-[10px] text-slate-600">
-                                    IMG
-                                </div>
-                                <h3 className="mono text-sm font-bold text-slate-200 uppercase">{member.name}</h3>
-                                <p className="mono text-xs text-blue-400 font-bold uppercase mb-2">{member.role}</p>
-                                <div className="h-px w-8 bg-slate-800 mb-2" />
-                                {member.focus && (
-                                    <p className="mono text-[10px] text-slate-500 uppercase font-bold">Focus: {member.focus}</p>
-                                )}
-                            </div>
+            {/* People */}
+            <section className="grid grid-cols-1 md:grid-cols-12 gap-12 pt-4 border-t border-neutral-200">
+                <div className="md:col-span-7 space-y-4">
+                    <h2 className="text-xs font-medium text-neutral-500">Researchers</h2>
+                    <ul className="divide-y divide-neutral-200 border-t border-neutral-200">
+                        {researchers.map((person) => (
+                            <li key={person.name} className="py-3 flex items-baseline justify-between gap-4 text-sm">
+                                <span className="font-medium text-neutral-900">{person.name}</span>
+                                <span className="text-xs text-neutral-500">{person.role}</span>
+                            </li>
                         ))}
-                    </div>
+                    </ul>
+                </div>
+
+                <div className="md:col-span-5 space-y-4">
+                    <h2 className="text-xs font-medium text-neutral-500">Project guides</h2>
+                    <ul className="divide-y divide-neutral-200 border-t border-neutral-200">
+                        {guides.map((person) => (
+                            <li key={person.name} className="py-3 flex items-baseline justify-between gap-4 text-sm">
+                                <span className="font-medium text-neutral-900">{person.name}</span>
+                                <span className="text-xs text-neutral-500">{person.role}</span>
+                            </li>
+                        ))}
+                    </ul>
                 </div>
             </section>
+
+            {/* Acknowledgements */}
+            <footer className="pt-6 border-t border-neutral-200 max-w-3xl space-y-1.5">
+                <h2 className="text-xs font-medium text-neutral-500">Acknowledgements</h2>
+                <p className="text-sm text-neutral-600 leading-relaxed">
+                    This work makes use of publicly available survey data from the Hyper Suprime-Cam Subaru Strategic Program (HSC-SSP) and the Sloan Digital Sky Survey (SDSS).
+                </p>
+            </footer>
         </div>
     );
 };
