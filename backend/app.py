@@ -509,6 +509,39 @@ def fetch_cutout():
     # Sort results to match the order of bands
     results.sort(key=lambda x: bands.index(x['filter']))
 
-    return jsonify({'cutouts': results})    
+    return jsonify({'cutouts': results})
+
+
+# ONNX redshift inference (previously in inference.py)
+_onnx_session = None
+
+
+def _get_onnx_session():
+    global _onnx_session
+    if _onnx_session is None:
+        import onnxruntime as ort
+        model_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "main_network.onnx")
+        _onnx_session = ort.InferenceSession(model_path, providers=["CPUExecutionProvider"])
+    return _onnx_session
+
+
+@app.route('/health', methods=['GET'])
+def health():
+    return jsonify({'status': 'ok'})
+
+
+@app.route('/predict', methods=['POST'])
+def predict():
+    payload = request.get_json(silent=True) or {}
+    data = payload.get('data')
+    if not isinstance(data, list) or len(data) == 0:
+        return jsonify({'error': 'Invalid input: expected non-empty list in "data".'}), 400
+    input_array = np.array(data, dtype=np.float32).reshape(1, -1)
+    input_array = (input_array - np.mean(input_array)) / (np.std(input_array) + 1e-8)
+    output = _get_onnx_session().run(None, {"input": input_array})
+    return jsonify({'prediction': output[0].tolist()})
+
+
 if __name__ == '__main__':
-    app.run(debug=True, host='0.0.0.0', port=7333)
+    port = int(os.environ.get('PORT', 7333))
+    app.run(debug=False, host='0.0.0.0', port=port)
